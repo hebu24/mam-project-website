@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="MAM reconstructs complete robot trajectories from heterogeneous partial constraints in temporal Cartesian action space."
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Reconstructing Action in Temporal Cartesian Space" />
+    <meta
+      property="og:description"
+      content="A unified masked action interface for versatile and interpretable robot control."
+    />
+    <meta property="og:url" content="https://masked-action-model.github.io/" />
+    <meta property="og:image" content="https://masked-action-model.github.io/assets/images/teaser.webp" />
+    <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Masked Action Model (MAM)</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" id="top">
+      <nav class="nav shell" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="MAM home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>MAM</span>
+        </a>
+        <div class="nav-links">
+          <a href="#abstract">Abstract</a>
+          <a href="#method">Method</a>
+          <a href="#demos">Demos</a>
+          <a href="#resources">Resources</a>
+          <a href="#citation">Citation</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero shell">
+        <p class="eyebrow">Masked Action Model</p>
+        <h1>Reconstructing Action in<br />Temporal Cartesian Space</h1>
+        <p class="tagline">
+          One completion interface for diverse upstream signals.
+        </p>
+
+        <div class="authors" aria-label="Authors">
+          <a href="https://yanbangli007.github.io/" target="_blank" rel="noreferrer">Yanbang Li<sup>*</sup></a>
+          <span>Bu He<sup>*</sup></span>
+          <a href="https://www.mengdixu.me/" target="_blank" rel="noreferrer">Mengdi Xu<sup>†</sup></a>
+        </div>
+        <p class="affiliation">Tsinghua University</p>
+        <p class="author-note"><sup>*</sup> Equal contribution &nbsp;&nbsp; <sup>†</sup> Corresponding author</p>
+
+        <div class="action-row" aria-label="Project links">
+          <span class="button button-muted" aria-disabled="true" title="Link will be added later">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3v5h5M9 13h8M9 17h8" /></svg>
+            Paper · Soon
+          </span>
+          <span class="button button-muted" aria-disabled="true" title="Link will be added later">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM10 7h4M10 11h4M10 15h4" /></svg>
+            arXiv · Soon
+          </span>
+          <a class="button" href="https://github.com/Masked-Action-Model/Masked-Action-Model" target="_blank" rel="noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+            Code
+          </a>
+          <a class="button" href="#resources">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6c0-1.1 3.58-2 8-2s8 .9 8 2-3.58 2-8 2-8-.9-8-2Zm0 0v6c0 1.1 3.58 2 8 2s8-.9 8-2V6M4 12v6c0 1.1 3.58 2 8 2s8-.9 8-2v-6" /></svg>
+            Datasets
+          </a>
+        </div>
+
+        <figure class="hero-figure figure-card reveal">
+          <img
+            src="assets/images/teaser.webp"
+            width="1844"
+            height="722"
+            alt="MAM maps diverse upstream signals into a shared masked temporal Cartesian action space and reconstructs full robot trajectories."
+          />
+          <figcaption>
+            Different upstream sources produce low-dimensional action representations such as keypoints, flow,
+            poses, and mixed-modality constraints. MAM unifies them in a shared masked temporal Cartesian action
+            space and reconstructs the missing action tokens.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section shell narrow reveal" id="abstract">
+        <div class="section-heading">
+          <p class="section-index">01</p>
+          <h2>Abstract</h2>
+        </div>
+        <p class="abstract-copy">
+          High-level planners and generative models describe future robot motion through partial spatiotemporal
+          cues—such as keypoints, flows, poses, goal images, or sketches—but these signals do not directly yield
+          executable low-level actions. We introduce the <strong>Masked Action Model (MAM)</strong>, a unified
+          interface that maps heterogeneous cues into a masked temporal Cartesian action space and reconstructs
+          the missing tokens as complete 7-DoF action chunks. A progress-guided sliding window aligns constraints
+          with the current task stage, while diffusion-based inpainting preserves known tokens as hard anchors
+          throughout denoising. Multi-modal mask training enables one lightweight policy to support diverse
+          control modalities and compose unseen constraint combinations without policy redesign or additional
+          finetuning.
+        </p>
+      </section>
+
+      <section class="section shell reveal" aria-labelledby="highlights-title">
+        <div class="section-heading">
+          <p class="section-index">02</p>
+          <h2 id="highlights-title">Highlights</h2>
+        </div>
+        <div class="highlight-grid">
+          <article class="highlight-card">
+            <span class="card-number">01</span>
+            <h3>Versatile controllability</h3>
+            <p>Map planners, foundation models, video models, and human inputs into one hot-swappable masked action representation.</p>
+          </article>
+          <article class="highlight-card">
+            <span class="card-number">02</span>
+            <h3>Interpretable interface</h3>
+            <p>Expose exactly which timesteps and Cartesian action dimensions are constrained, with known tokens acting as hard anchors.</p>
+          </article>
+          <article class="highlight-card">
+            <span class="card-number">03</span>
+            <h3>Zero-shot control</h3>
+            <p>Compose previously unseen spatial and temporal conditions at test time without additional policy finetuning.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section shell reveal" id="method">
+        <div class="section-heading">
+          <p class="section-index">03</p>
+          <h2>Method</h2>
+        </div>
+        <p class="section-lede">
+          MAM treats action generation as inpainting over a structured temporal Cartesian action space.
+        </p>
+        <figure class="figure-card method-figure">
+          <img
+            src="assets/images/method.webp"
+            width="1546"
+            height="588"
+            loading="lazy"
+            alt="Architecture of the progress-guided masked action inpainting policy."
+          />
+          <figcaption>
+            Given camera observation and proprioceptive information, a progress network anchors a local MAS
+            Window and masked action chunk in temporal Cartesian action space. The window conditions the Masked
+            Action Model, which predicts missing action tokens. Multi-modal joint training supports generalization
+            to unseen spatiotemporal modalities.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section section-dark" id="demos">
+        <div class="shell reveal">
+          <div class="section-heading section-heading-light">
+            <p class="section-index">04</p>
+            <h2>Robot Demonstrations</h2>
+          </div>
+          <p class="section-lede light-copy">
+            One policy completes executable actions from 2D flow, sparse keypoints, 3D flow, keyposes, and mixed constraints.
+          </p>
+
+          <article class="featured-demo">
+            <div class="video-frame video-frame-wide">
+              <video controls playsinline preload="metadata" poster="assets/images/overview-poster.webp">
+                <source src="assets/videos/mam-overview.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video.
+              </video>
+            </div>
+            <div class="featured-demo-copy">
+              <p class="demo-kicker">Overview</p>
+              <h3>Diverse signals, one completion interface</h3>
+              <p>
+                The current overview presents three ManiSkill tasks under four masked action conditions. All
+                visual constraints are attached to the robot end-effector TCP.
+              </p>
+              <div class="tag-row" aria-label="Supported mask types">
+                <span>2D Flow</span><span>Keypoints</span><span>3D Flow</span><span>Keypose</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="demo-grid">
+            <article class="demo-card">
+              <video muted loop playsinline preload="none" poster="assets/images/liftpeg-poster.webp" aria-label="LiftPegUpright demonstration">
+                <source src="assets/videos/liftpeg-upright.mp4" type="video/mp4" />
+              </video>
+              <div class="demo-card-copy">
+                <p class="demo-kicker">ManiSkill · 2D Flow / Keypoints / 3D Flow / Keypose</p>
+                <h3>LiftPegUpright-v1</h3>
+                <p>Reconstructs a stable grasp-and-lift trajectory while respecting sparse TCP pose and motion constraints.</p>
+                <button class="play-toggle" type="button" aria-label="Play LiftPegUpright demonstration">Play demo</button>
+              </div>
+            </article>
+
+            <article class="demo-card">
+              <video muted loop playsinline preload="none" poster="assets/images/pickcube-poster.webp" aria-label="PickCube demonstration">
+                <source src="assets/videos/pick-cube.mp4" type="video/mp4" />
+              </video>
+              <div class="demo-card-copy">
+                <p class="demo-kicker">ManiSkill · 2D Flow / Keypoints / 3D Flow / Keypose</p>
+                <h3>PickCube-v1</h3>
+                <p>Turns sparse Cartesian control cues into a complete and task-consistent pick-and-place action sequence.</p>
+                <button class="play-toggle" type="button" aria-label="Play PickCube demonstration">Play demo</button>
+              </div>
+            </article>
+
+            <article class="demo-card">
+              <video muted loop playsinline preload="none" poster="assets/images/pokecube-poster.webp" aria-label="PokeCube demonstration">
+                <source src="assets/videos/poke-cube.mp4" type="video/mp4" />
+              </video>
+              <div class="demo-card-copy">
+                <p class="demo-kicker">ManiSkill · 2D Flow / Keypoints / 3D Flow / Keypose</p>
+                <h3>PokeCube-v1</h3>
+                <p>Completes a temporally aligned pushing behavior from partial end-effector trajectory constraints.</p>
+                <button class="play-toggle" type="button" aria-label="Play PokeCube demonstration">Play demo</button>
+              </div>
+            </article>
+
+            <article class="demo-card demo-placeholder" aria-label="LIBERO-10 demonstration pending">
+              <div class="placeholder-visual">
+                <div class="mask-grid" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <span>Video coming soon</span>
+              </div>
+              <div class="demo-card-copy">
+                <p class="demo-kicker">LIBERO-10 · Mask type to be confirmed</p>
+                <h3>Long-horizon Manipulation</h3>
+                <p>Evaluates action reconstruction under compositional spatiotemporal constraints in a long-horizon task.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell reveal" id="results">
+        <div class="section-heading">
+          <p class="section-index">05</p>
+          <h2>Results</h2>
+        </div>
+        <div class="results-placeholder">
+          <span>Results reserved</span>
+          <p>Success Rate, Control Error, and OOD Mix0 comparisons will be inserted here.</p>
+        </div>
+      </section>
+
+      <section class="section shell reveal" id="resources">
+        <div class="section-heading">
+          <p class="section-index">06</p>
+          <h2>Datasets &amp; Resources</h2>
+        </div>
+        <div class="resource-grid">
+          <a class="resource-card" href="https://huggingface.co/datasets/hebu2024/libero10_mam" target="_blank" rel="noreferrer">
+            <div>
+              <p class="resource-type">Hugging Face Dataset</p>
+              <h3>LIBERO-10 MAM</h3>
+              <p>Masked temporal Cartesian action data for long-horizon LIBERO tasks.</p>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="resource-card" href="https://huggingface.co/datasets/hebu2024/franka_mam" target="_blank" rel="noreferrer">
+            <div>
+              <p class="resource-type">Hugging Face Dataset</p>
+              <h3>Franka MAM</h3>
+              <p>Robot trajectories and masked action conditions for Franka manipulation.</p>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="section shell narrow reveal" id="citation">
+        <div class="section-heading">
+          <p class="section-index">07</p>
+          <h2>Citation</h2>
+        </div>
+        <p class="citation-note">Preliminary BibTeX; venue and publication link will be updated with the final paper.</p>
+        <div class="code-block">
+          <button id="copy-bibtex" type="button">Copy</button>
+          <pre><code id="bibtex">@article{li2026reconstructing,
+  title   = {Reconstructing Action in Temporal Cartesian Space},
+  author  = {Li, Yanbang and He, Bu and Xu, Mengdi},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <p>Masked Action Model · Tsinghua University</p>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
