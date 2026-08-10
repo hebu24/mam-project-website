@@ -9,7 +9,6 @@
 ## 已有临时内容，后续替换
 
 - [ ] **总览视频**：当前使用 `mam_three_tasks_demo_1.7.mp4`，按批示在新版完成后替换。
-- [ ] **LIBERO-10 演示**：`video/original_libero/` 当前为空；需补充视频、准确任务名、Mask Type 和一句话说明。
 - [ ] **实验结果**：补充 Success Rate、Control Error、OOD Mix0 的最终图表与简短结论；网页已预留 Results 区域。
 
 ## 最终论文完成后复核
@@ -18,4 +17,3 @@
 - [ ] **贡献与图注**：当前内容基于论文草稿，定稿后检查术语是 `MAM`、`MAP` 还是其他正式名称。
 - [ ] **作者与标记**：确认 `Yanbang Li*`、`Bu He*`、`Mengdi Xu†` 以及共同一作/通讯作者标记的最终写法。
 - [ ] **外部资源可见性**：确认 GitHub 代码仓库及两个 Hugging Face 数据集已设为公开。
-
