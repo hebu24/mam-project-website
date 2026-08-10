@@ -214,13 +214,31 @@
             </article>
 
             <article class="demo-card">
-              <video muted loop playsinline preload="none" poster="assets/images/libero10-poster.webp" aria-label="Libero10 long-horizon multitask demonstration">
-                <source src="assets/videos/libero10.mp4" type="video/mp4" />
-              </video>
+              <div class="libero-pair-player" data-pair="0">
+                <span class="libero-pair-label">Tasks 01 + 02</span>
+                <video
+                  id="libero-left"
+                  muted
+                  playsinline
+                  preload="metadata"
+                  src="assets/videos/libero-task-01.mp4"
+                  poster="assets/images/libero-task-01-poster.webp"
+                  aria-label="Libero10 task 01 demonstration"
+                ></video>
+                <video
+                  id="libero-right"
+                  muted
+                  playsinline
+                  preload="metadata"
+                  src="assets/videos/libero-task-02.mp4"
+                  poster="assets/images/libero-task-02-poster.webp"
+                  aria-label="Libero10 task 02 demonstration"
+                ></video>
+              </div>
               <div class="demo-card-copy">
                 <p class="demo-kicker">Libero10</p>
                 <h3>Libero10 (long-horizon multitask)</h3>
-                <button class="play-toggle" type="button" aria-label="Play Libero10 demonstration">Play demo</button>
+                <button class="libero-pair-toggle" type="button" aria-label="Play paired Libero10 demonstrations">Play demos</button>
               </div>
             </article>
           </div>
