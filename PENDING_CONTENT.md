@@ -9,7 +9,6 @@
 ## 已有临时内容，后续替换
 
 - [ ] **总览视频**：当前使用 `mam_three_tasks_demo_1.7.mp4`，按批示在新版完成后替换。
-- [ ] **实验结果**：补充 Success Rate、Control Error、OOD Mix0 的最终图表与简短结论；网页已预留 Results 区域。
 
 ## 最终论文完成后复核
 

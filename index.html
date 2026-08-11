@@ -33,6 +33,7 @@
           <a href="#abstract">Abstract</a>
           <a href="#method">Method</a>
           <a href="#demos">Demos</a>
+          <a href="#results">Results</a>
           <a href="#resources">Resources</a>
           <a href="#citation">Citation</a>
         </div>
@@ -248,11 +249,250 @@
       <section class="section shell reveal" id="results">
         <div class="section-heading">
           <p class="section-index">05</p>
-          <h2>Results</h2>
+          <h2>Experimental Results</h2>
         </div>
-        <div class="results-placeholder">
-          <span>Results reserved</span>
-          <p>Success Rate, Control Error, and OOD Mix0 comparisons will be inserted here.</p>
+
+        <p class="results-intro">
+          MAM reconstructs executable actions from heterogeneous control signals while following the supplied
+          Cartesian constraints. The results below separate task completion from constraint fidelity to expose the
+          full performance trade-off.
+        </p>
+
+        <div class="result-kpis" aria-label="Headline experimental results">
+          <article class="result-kpi">
+            <span class="kpi-label">Best average success</span>
+            <strong>87.0<small>%</small></strong>
+            <p>MAM without RePaint</p>
+          </article>
+          <article class="result-kpi">
+            <span class="kpi-label">Gain over DP</span>
+            <strong>+24.42<small> pp</small></strong>
+            <p>Across the three tasks</p>
+          </article>
+          <article class="result-kpi">
+            <span class="kpi-label">Lowest control error</span>
+            <strong>0.0134</strong>
+            <p>MAM with RePaint</p>
+          </article>
+          <article class="result-kpi">
+            <span class="kpi-label">CE reduction vs. SC</span>
+            <strong>80.3<small>%</small></strong>
+            <p>With RePaint refinement</p>
+          </article>
+        </div>
+
+        <article class="result-block">
+          <div class="result-block-head">
+            <div>
+              <p class="result-eyebrow">A · Task-wise comparison</p>
+              <h3>Task success across baselines</h3>
+            </div>
+            <p>Success rate (%) ↑</p>
+          </div>
+
+          <div class="chart-legend" aria-label="Method legend">
+            <span><i class="legend-mam"></i>MAM w/o RePaint</span>
+            <span><i class="legend-repaint"></i>MAM + RePaint</span>
+            <span><i class="legend-signal"></i>Signal Condition</span>
+            <span><i class="legend-dp"></i>DP</span>
+            <span><i class="legend-dit"></i>DiT</span>
+          </div>
+
+          <div class="task-chart-grid">
+            <section class="task-chart" aria-label="LiftPegUpright task success">
+              <h4>LiftPegUpright</h4>
+              <div class="metric-row"><span>NR</span><div class="metric-track"><i class="bar-mam" style="--value:96%"></i></div><b>96.00</b></div>
+              <div class="metric-row"><span>R</span><div class="metric-track"><i class="bar-repaint" style="--value:99%"></i></div><b>99.00</b></div>
+              <div class="metric-row"><span>SC</span><div class="metric-track"><i class="bar-signal" style="--value:59.26%"></i></div><b>59.26</b></div>
+              <div class="metric-row"><span>DP</span><div class="metric-track"><i class="bar-dp" style="--value:71.25%"></i></div><b>71.25</b></div>
+              <div class="metric-row"><span>DiT</span><div class="metric-track"><i class="bar-dit" style="--value:58.75%"></i></div><b>58.75</b></div>
+            </section>
+
+            <section class="task-chart" aria-label="PickCube task success">
+              <h4>PickCube</h4>
+              <div class="metric-row"><span>NR</span><div class="metric-track"><i class="bar-mam" style="--value:86%"></i></div><b>86.00</b></div>
+              <div class="metric-row"><span>R</span><div class="metric-track"><i class="bar-repaint" style="--value:87%"></i></div><b>87.00</b></div>
+              <div class="metric-row"><span>SC</span><div class="metric-track"><i class="bar-signal" style="--value:26.74%"></i></div><b>26.74</b></div>
+              <div class="metric-row"><span>DP</span><div class="metric-track"><i class="bar-dp" style="--value:69%"></i></div><b>69.00</b></div>
+              <div class="metric-row"><span>DiT</span><div class="metric-track"><i class="bar-dit" style="--value:60%"></i></div><b>60.00</b></div>
+            </section>
+
+            <section class="task-chart" aria-label="PokeCube task success">
+              <h4>PokeCube</h4>
+              <div class="metric-row"><span>NR</span><div class="metric-track"><i class="bar-mam" style="--value:79%"></i></div><b>79.00</b></div>
+              <div class="metric-row"><span>R</span><div class="metric-track"><i class="bar-repaint" style="--value:60%"></i></div><b>60.00</b></div>
+              <div class="metric-row"><span>SC</span><div class="metric-track"><i class="bar-signal" style="--value:67.49%"></i></div><b>67.49</b></div>
+              <div class="metric-row"><span>DP</span><div class="metric-track"><i class="bar-dp" style="--value:47.5%"></i></div><b>47.50</b></div>
+              <div class="metric-row"><span>DiT</span><div class="metric-track"><i class="bar-dit" style="--value:66.25%"></i></div><b>66.25</b></div>
+            </section>
+          </div>
+
+          <p class="result-caption">
+            NR: MAM without RePaint; R: MAM with RePaint. MAM averages are evaluated over five mask slots.
+          </p>
+        </article>
+
+        <article class="result-block">
+          <div class="result-block-head">
+            <div>
+              <p class="result-eyebrow">B · Fidelity–success trade-off</p>
+              <h3>RePaint improves compliance, with a task-success trade-off</h3>
+            </div>
+            <p>Success ↑ · CE ↓</p>
+          </div>
+
+          <div class="tradeoff-grid">
+            <section class="tradeoff-card">
+              <p>Signal Condition</p>
+              <div><span>Avg. success</span><strong>51.16%</strong></div>
+              <div><span>Control error</span><strong>0.0680</strong></div>
+            </section>
+            <section class="tradeoff-card tradeoff-primary">
+              <p>MAM w/o RePaint</p>
+              <div><span>Avg. success</span><strong>87.00%</strong></div>
+              <div><span>Control error</span><strong>0.0235</strong></div>
+              <small>Best average success</small>
+            </section>
+            <section class="tradeoff-card tradeoff-refined">
+              <p>MAM + RePaint</p>
+              <div><span>Avg. success</span><strong>82.00%</strong></div>
+              <div><span>Control error</span><strong>0.0134</strong></div>
+              <small>Lowest control error</small>
+            </section>
+          </div>
+
+          <div class="insight-banner">
+            <strong>What changes with RePaint?</strong>
+            <p>
+              It reduces CE by <b>43.0%</b> relative to MAM without RePaint, but average success decreases by
+              <b>5.0 points</b>. RePaint should therefore be read as a stronger constraint-preservation mechanism,
+              not a uniform success-rate improvement.
+            </p>
+          </div>
+        </article>
+
+        <article class="result-block">
+          <div class="result-block-head">
+            <div>
+              <p class="result-eyebrow">C · Mask-type breakdown</p>
+              <h3>One interface supports heterogeneous constraints</h3>
+            </div>
+            <p>Average success across tasks (%)</p>
+          </div>
+
+          <div class="mask-breakdown-grid">
+            <section class="mask-panel">
+              <h4>2D flow / points</h4>
+              <div class="metric-row"><span>SC</span><div class="metric-track"><i class="bar-signal" style="--value:73.86%"></i></div><b>73.86</b></div>
+              <div class="metric-row"><span>NR</span><div class="metric-track"><i class="bar-mam" style="--value:85%"></i></div><b>85.00</b></div>
+              <div class="metric-row"><span>R</span><div class="metric-track"><i class="bar-repaint" style="--value:85%"></i></div><b>85.00</b></div>
+            </section>
+            <section class="mask-panel">
+              <h4>3D flow / 3D points #0</h4>
+              <div class="metric-row"><span>SC</span><div class="metric-track"><i class="bar-signal" style="--value:84.18%"></i></div><b>84.18</b></div>
+              <div class="metric-row"><span>NR</span><div class="metric-track"><i class="bar-mam" style="--value:86.67%"></i></div><b>86.67</b></div>
+              <div class="metric-row"><span>R</span><div class="metric-track"><i class="bar-repaint" style="--value:68.33%"></i></div><b>68.33</b></div>
+            </section>
+            <section class="mask-panel">
+              <h4>3D points / 3D points #1</h4>
+              <div class="metric-row"><span>SC</span><div class="metric-track"><i class="bar-signal" style="--value:16.67%"></i></div><b>16.67</b></div>
+              <div class="metric-row"><span>NR</span><div class="metric-track"><i class="bar-mam" style="--value:93.33%"></i></div><b>93.33</b></div>
+              <div class="metric-row"><span>R</span><div class="metric-track"><i class="bar-repaint" style="--value:85%"></i></div><b>85.00</b></div>
+            </section>
+            <section class="mask-panel">
+              <h4>7D pose</h4>
+              <div class="metric-row"><span>SC</span><div class="metric-track"><i class="bar-signal" style="--value:12.48%"></i></div><b>12.48</b></div>
+              <div class="metric-row"><span>NR</span><div class="metric-track"><i class="bar-mam" style="--value:81.67%"></i></div><b>81.67</b></div>
+              <div class="metric-row"><span>R</span><div class="metric-track"><i class="bar-repaint" style="--value:80%"></i></div><b>80.00</b></div>
+            </section>
+            <section class="mask-panel">
+              <h4>Random / Mix0</h4>
+              <div class="metric-row"><span>SC</span><div class="metric-track"><i class="bar-signal" style="--value:68.63%"></i></div><b>68.63</b></div>
+              <div class="metric-row"><span>NR</span><div class="metric-track"><i class="bar-mam" style="--value:88.33%"></i></div><b>88.33</b></div>
+              <div class="metric-row"><span>R</span><div class="metric-track"><i class="bar-repaint" style="--value:91.67%"></i></div><b>91.67</b></div>
+            </section>
+          </div>
+
+          <p class="result-caption">
+            Mask-type averages are computed across tasks. DP and DiT are overall baselines and do not provide a
+            mask-type breakdown.
+          </p>
+        </article>
+
+        <article class="result-block">
+          <div class="result-block-head">
+            <div>
+              <p class="result-eyebrow">D · What information matters?</p>
+              <h3>Richer and denser physical signals reconstruct better actions</h3>
+            </div>
+            <p>Success-once rate</p>
+          </div>
+
+          <div class="information-grid">
+            <section class="line-chart-card">
+              <div class="chart-card-title">
+                <div><small>PokeCube</small><h4>Visible-token ratio</h4></div>
+                <div class="mini-legend"><span><i class="legend-points"></i>3D points</span><span><i class="legend-random"></i>Random mask</span></div>
+              </div>
+              <svg class="line-chart" viewBox="0 0 720 340" role="img" aria-labelledby="ratio-chart-title ratio-chart-desc">
+                <title id="ratio-chart-title">PokeCube success by visible-token ratio</title>
+                <desc id="ratio-chart-desc">3D points rise from 56.7 to 91.7 percent; random masks rise from 50.0 to 71.7 percent as the visible-token ratio increases from 0.02 to 0.50.</desc>
+                <g class="chart-grid-lines">
+                  <line x1="64" y1="30" x2="680" y2="30"/><line x1="64" y1="113" x2="680" y2="113"/><line x1="64" y1="197" x2="680" y2="197"/><line x1="64" y1="280" x2="680" y2="280"/>
+                </g>
+                <g class="chart-axis-labels">
+                  <text x="20" y="35">100</text><text x="27" y="118">80</text><text x="27" y="202">60</text><text x="27" y="285">40</text>
+                  <text x="70" y="316">0.02</text><text x="212" y="316">0.05</text><text x="357" y="316">0.10</text><text x="502" y="316">0.20</text><text x="647" y="316">0.50</text>
+                </g>
+                <polyline class="line-points" points="80,210 225,225 370,148 515,85 660,65"/>
+                <polyline class="line-random" points="80,238 225,210 370,231 515,210 660,148"/>
+                <g class="points-points"><circle cx="80" cy="210" r="5"/><circle cx="225" cy="225" r="5"/><circle cx="370" cy="148" r="5"/><circle cx="515" cy="85" r="5"/><circle cx="660" cy="65" r="5"/></g>
+                <g class="points-random"><circle cx="80" cy="238" r="5"/><circle cx="225" cy="210" r="5"/><circle cx="370" cy="231" r="5"/><circle cx="515" cy="210" r="5"/><circle cx="660" cy="148" r="5"/></g>
+              </svg>
+              <p class="axis-caption">Visible-token ratio →</p>
+            </section>
+
+            <section class="family-card">
+              <div class="chart-card-title"><div><small>Experiment family</small><h4>Best signal configurations</h4></div></div>
+              <div class="family-group">
+                <h5>PokeCube</h5>
+                <div class="family-row"><span>3D points · 0.4667</span><div><i style="--value:91.7%"></i></div><b>91.7</b></div>
+                <div class="family-row"><span>Pose · 0.20</span><div><i style="--value:88.3%"></i></div><b>88.3</b></div>
+                <div class="family-row"><span>Points · 0.70</span><div><i style="--value:85%"></i></div><b>85.0</b></div>
+                <div class="family-row"><span>Random · 0.20</span><div><i style="--value:58.3%"></i></div><b>58.3</b></div>
+              </div>
+              <div class="family-group family-pick">
+                <h5>PickCube</h5>
+                <div class="family-row"><span>Pose · 0.20</span><div><i style="--value:83.3%"></i></div><b>83.3</b></div>
+                <div class="family-row"><span>Points · 0.70</span><div><i style="--value:80%"></i></div><b>80.0</b></div>
+                <div class="family-row"><span>3D points · 0.4667</span><div><i style="--value:76.7%"></i></div><b>76.7</b></div>
+                <div class="family-row"><span>Random · 0.20</span><div><i style="--value:61.7%"></i></div><b>61.7</b></div>
+              </div>
+            </section>
+          </div>
+
+          <p class="result-caption">
+            E1 curve values are digitized from the plotted result and reported to one decimal; E2 configuration
+            labels are transcribed directly from the experiment table.
+          </p>
+        </article>
+
+        <div class="findings-grid" aria-label="Experimental conclusions">
+          <article>
+            <span>01</span>
+            <h3>Unified action interface</h3>
+            <p>MAM reaches 87.0% average success across heterogeneous masks, 24.42 points above the strongest observation-only baseline.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Information density matters</h3>
+            <p>On PokeCube, denser 3D-point constraints rise to 91.7% success, while sparse random fragments remain useful at 71.7%.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>RePaint prioritizes fidelity</h3>
+            <p>RePaint produces the lowest CE and improves Random/Mix0 to 91.67%, while exposing a five-point average-success trade-off.</p>
+          </article>
         </div>
       </section>
 

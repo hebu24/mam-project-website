@@ -1,0 +1,111 @@
+{
+  "source": "pre/Robotic Interface.pdf, pp. 13–14",
+  "metrics": {
+    "success_rate": "percent, higher is better",
+    "control_error": "CE, lower is better"
+  },
+  "overall_task_comparison": [
+    {
+      "method": "DP",
+      "LiftPegUpright": 71.25,
+      "PickCube": 69.0,
+      "PokeCube": 47.5,
+      "average": 62.58,
+      "control_error": null
+    },
+    {
+      "method": "DiT",
+      "LiftPegUpright": 58.75,
+      "PickCube": 60.0,
+      "PokeCube": 66.25,
+      "average": 61.67,
+      "control_error": null
+    },
+    {
+      "method": "Signal Condition",
+      "LiftPegUpright": 59.26,
+      "PickCube": 26.74,
+      "PokeCube": 67.49,
+      "average": 51.16,
+      "control_error": 0.068
+    },
+    {
+      "method": "MAM w/o RePaint",
+      "LiftPegUpright": 96.0,
+      "PickCube": 86.0,
+      "PokeCube": 79.0,
+      "average": 87.0,
+      "control_error": 0.0235
+    },
+    {
+      "method": "MAM + RePaint",
+      "LiftPegUpright": 99.0,
+      "PickCube": 87.0,
+      "PokeCube": 60.0,
+      "average": 82.0,
+      "control_error": 0.0134
+    }
+  ],
+  "mask_type_breakdown": [
+    {
+      "method": "Signal Condition",
+      "2D flow / points": 73.86,
+      "3D flow / 3D points #0": 84.18,
+      "3D points / 3D points #1": 16.67,
+      "7D pose": 12.48,
+      "random / mix0": 68.63,
+      "average": 51.16,
+      "control_error": 0.068
+    },
+    {
+      "method": "MAM w/o RePaint",
+      "2D flow / points": 85.0,
+      "3D flow / 3D points #0": 86.67,
+      "3D points / 3D points #1": 93.33,
+      "7D pose": 81.67,
+      "random / mix0": 88.33,
+      "average": 87.0,
+      "control_error": 0.0235
+    },
+    {
+      "method": "MAM + RePaint",
+      "2D flow / points": 85.0,
+      "3D flow / 3D points #0": 68.33,
+      "3D points / 3D points #1": 85.0,
+      "7D pose": 80.0,
+      "random / mix0": 91.67,
+      "average": 82.0,
+      "control_error": 0.0134
+    }
+  ],
+  "information_experiments": {
+    "visible_token_ratio_pokecube": {
+      "note": "Digitized from the plotted curve and rounded to one decimal percentage point.",
+      "ratios": [0.02, 0.05, 0.1, 0.2, 0.5],
+      "3D_points": [56.7, 53.3, 71.7, 86.7, 91.7],
+      "random_mask": [50.0, 56.7, 51.7, 56.7, 71.7]
+    },
+    "best_signal_configurations": {
+      "PokeCube": [
+        {"signal": "3D points", "ratio": 0.4667, "success": 91.7},
+        {"signal": "pose", "ratio": 0.2, "success": 88.3},
+        {"signal": "points", "ratio": 0.7, "success": 85.0},
+        {"signal": "random", "ratio": 0.2, "success": 58.3}
+      ],
+      "PickCube": [
+        {"signal": "pose", "ratio": 0.2, "success": 83.3},
+        {"signal": "points", "ratio": 0.7, "success": 80.0},
+        {"signal": "3D points", "ratio": 0.4667, "success": 76.7},
+        {"signal": "random", "ratio": 0.2, "success": 61.7}
+      ]
+    }
+  },
+  "derived_highlights": {
+    "mam_without_repaint_gain_over_dp_pp": 24.42,
+    "mam_without_repaint_gain_over_signal_condition_pp": 35.84,
+    "mam_without_repaint_ce_reduction_vs_signal_condition_percent": 65.4,
+    "mam_with_repaint_ce_reduction_vs_signal_condition_percent": 80.3,
+    "repaint_ce_reduction_vs_mam_without_repaint_percent": 43.0,
+    "repaint_average_success_change_pp": -5.0
+  }
+}
